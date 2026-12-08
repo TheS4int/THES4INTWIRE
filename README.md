@@ -4,33 +4,36 @@
 **Network Traffic · Browser Intelligence · Threat Intelligence for Windows**  
 *Every Packet Tells a Story.* — by **TheS4int**
 
-![Version](https://img.shields.io/badge/version-1.24.0-555555) ![Windows](https://img.shields.io/badge/Windows-11-555555) ![Freeware](https://img.shields.io/badge/license-proprietary%20freeware-333333) ![Source](https://img.shields.io/badge/source-closed%20source-black)
+![Version](https://img.shields.io/badge/version-1.24.14--beta.1-555555) ![Beta](https://img.shields.io/badge/status-public%20beta-orange) ![Windows](https://img.shields.io/badge/Windows-11-555555) ![Freeware](https://img.shields.io/badge/license-proprietary%20freeware-333333) ![Source](https://img.shields.io/badge/source-closed%20source-black)
 
 THES4INTWIRE is a Windows desktop network and security monitor built with Rust and Tauri 2. **Freeware, not open source:** this public repository contains documentation, artwork and a distributable browser extension package; the desktop application's source code stays private.
 
-**[Download the latest release](../../releases/latest)** · **[Bedienungsanleitung (Deutsch)](BEDIENUNGSANLEITUNG.md)** · [Changelog](CHANGELOG.md) · [Browser setup](docs/BROWSER-SETUP-DE.md) · [Security](SECURITY.md)
+**[Download the v1.24.14 Beta 1 for Windows](../../releases/tag/v1.24.14-beta.1)** · **[Bedienungsanleitung (Deutsch)](BEDIENUNGSANLEITUNG.md)** · [Changelog](CHANGELOG.md) · [Browser setup](docs/BROWSER-SETUP-DE.md) · [Security](SECURITY.md)
 
-## Features (v1.24)
+**Public beta:** THES4INTWIRE is actively developed. Known issues are being fixed as development continues; reports with reproducible steps are welcome.
+
+## Features (v1.24.14 Beta 1)
 - **Live networking:** download/upload speed, adapter selection, RX/TX packets, historical charts, mini-window, system tray.
 - **Processes & connections:** local processes, PIDs, TCP/UDP endpoints, ETW-based process/connection traffic (subject to Windows ETW permissions and event availability).
 - **Network intelligence:** optional PTR reverse DNS, RDAP network registration, process executable metadata.
 - **Browser Intelligence:** optional local browser bridge for Chrome, Edge, Brave, Opera and Firefox; open tabs, titles, URL origins and observable tab transfer counters. Tor tabs are not collected.
 - **Threat Intelligence:** local IOC/IP/CIDR matching; manual online IP reputation via VirusTotal and AbuseIPDB (API keys required), report counts, confidence data and heuristic prioritization.
+- **ETW diagnostics:** an expandable Windows session check, an eight-second event test and a restart limited to this instance's own session.
+- **Cyber map and globe:** separate Cloudflare Radar and DShield views, with optional online street detail.
 - **Neon / Noir Neon** appearance modes.
 
 ## Windows installation
-**Portable:** Download `THES4INTWIRE-v1.24.0-Windows-x64-Portable.zip` from the GitHub release when available, extract and run `thes4intwire.exe`.  
-**Installer (optional):** Download the NSIS setup EXE when provided.
+**Portable:** Download and run `THES4INTWIRE-v1.24.14-beta.1-Windows-x64.exe` from the linked prerelease. It is the portable program, not an installer.
 
 Windows 11 x64 is the primary target. Microsoft Edge WebView2 Runtime is required. Some network measurement features may need elevated privileges or may be unavailable depending on the Windows ETW session state. Unsigned builds can trigger Windows security warnings: inspect the source of the download and hash before running. Respect workplace device policies.
 
 ### Browser bridge
-The desktop app functions without extensions. For live tab lists and observed transfer data, install the matching bridge from the **separate** `THES4INTWIRE-v1.24.0-Browser-Bridge.zip` release asset. See [setup instructions](docs/BROWSER-SETUP-DE.md) and [traffic measurement limits](docs/TAB-TRAFFIC-DE.md). Chromium variants need the browser debugger permission and may display a browser debugging warning; Firefox has its own installation path. Extension source files are included because the browser loads them directly, **not** because the desktop code is open source.
+The desktop app functions without extensions. For live tab lists and observed transfer data, use the optional, separately distributed browser bridge from the [release assets](../../releases). See [setup instructions](docs/BROWSER-SETUP-DE.md) and [traffic measurement limits](docs/TAB-TRAFFIC-DE.md). Chromium variants need the browser debugger permission and may display a browser debugging warning; Firefox has its own installation path. Extension source files are included because the browser loads them directly, **not** because the desktop code is open source.
 
 ## Privacy and security
 - Local adapter/process monitoring and local IOC matching do not require a cloud account.
 - Browser tab titles, normalized addresses and counters are transmitted to a service bound to `127.0.0.1`; browser pairing is required. The bridge requires browser-level permissions. Do not install it on untrusted/shared machines without reviewing permissions.
-- **On-demand external lookups:** RDAP/PTR may query external network services or DNS; VirusTotal/AbuseIPDB receive queried public IPs **only** when you initiate those checks. API keys are not persisted by the current desktop version.
+- **On-demand external lookups:** RDAP/PTR may query external network services or DNS; VirusTotal/AbuseIPDB receive queried public IPs **only** when you initiate those checks. Radar, VirusTotal and AbuseIPDB credentials can optionally be saved per Windows user in Windows Credential Manager.
 - Suspicious ratings are **signals**, not proof of maliciousness. No match is **not proof of safety**. The 0–100 indicator is a heuristic, not a malware probability.
 - Browser transfer statistics are **observed browser-side bytes**, not full TCP/TLS on-wire usage and cannot always be reconciled with ETW process traffic.
 
