@@ -1,20 +1,20 @@
 <p align="center"><img src="assets/thes4intwire-banner.png" alt="THES4INTWIRE – Network Monitoring" width="100%"></p>
 
 # THES4INTWIRE
-**Network Traffic · Browser Intelligence · Threat Intelligence for Windows**  
+**Network Traffic · Browser Intelligence · Threat Intelligence for Windows and Linux**  
 *Every Packet Tells a Story.* — by **TheS4int**
 
-![Version](https://img.shields.io/badge/version-1.24.14--beta.1-555555) ![Beta](https://img.shields.io/badge/status-public%20beta-orange) ![Windows](https://img.shields.io/badge/Windows-11-555555) ![Freeware](https://img.shields.io/badge/license-proprietary%20freeware-333333) ![Source](https://img.shields.io/badge/source-closed%20source-black)
+![Version](https://img.shields.io/badge/version-1.24.14--beta.1-555555) ![Beta](https://img.shields.io/badge/status-public%20beta-orange) ![Windows](https://img.shields.io/badge/Windows-11-555555) ![Linux](https://img.shields.io/badge/Linux-Kali%20Rolling-555555) ![Freeware](https://img.shields.io/badge/license-proprietary%20freeware-333333) ![Source](https://img.shields.io/badge/source-closed%20source-black)
 
-THES4INTWIRE is a Windows desktop network and security monitor built with Rust and Tauri 2. **Freeware, not open source:** this public repository contains documentation, artwork and a distributable browser extension package; the desktop application's source code stays private.
+THES4INTWIRE is a desktop network and security monitor built with Rust and Tauri 2. **Freeware, not open source:** this public repository contains documentation, artwork and a distributable browser extension package; the desktop application's source code stays private.
 
-**[Download the v1.24.14 Beta 1 for Windows](../../releases/tag/v1.24.14-beta.1)** · **[Bedienungsanleitung (Deutsch)](BEDIENUNGSANLEITUNG.md)** · [Changelog](CHANGELOG.md) · [Browser setup](docs/BROWSER-SETUP-DE.md) · [Security](SECURITY.md)
+**[Download v1.24.14 Beta 1 (Windows & Linux)](../../releases/tag/v1.24.14-beta.1)** · **[Bedienungsanleitung (Deutsch)](BEDIENUNGSANLEITUNG.md)** · [Changelog](CHANGELOG.md) · [Browser setup](docs/BROWSER-SETUP-DE.md) · [Security](SECURITY.md)
 
 **Public beta:** THES4INTWIRE is actively developed. Known issues are being fixed as development continues; reports with reproducible steps are welcome.
 
 ## Features (v1.24.14 Beta 1)
 - **Live networking:** download/upload speed, adapter selection, RX/TX packets, historical charts, mini-window, system tray.
-- **Processes & connections:** local processes, PIDs, TCP/UDP endpoints, ETW-based process/connection traffic (subject to Windows ETW permissions and event availability).
+- **Processes & connections:** local processes, PIDs, TCP/UDP endpoints, process/connection traffic via ETW on Windows or the optional bpftrace collector on Linux (subject to permissions and event availability).
 - **Network intelligence:** optional PTR reverse DNS, RDAP network registration, process executable metadata.
 - **Browser Intelligence:** optional local browser bridge for Chrome, Edge, Brave, Opera and Firefox; open tabs, titles, URL origins and observable tab transfer counters. Tor tabs are not collected.
 - **Threat Intelligence:** local IOC/IP/CIDR matching; manual online IP reputation via VirusTotal and AbuseIPDB (API keys required), report counts, confidence data and heuristic prioritization.
@@ -36,6 +36,16 @@ Ein installierter Linux-Messdienst benötigt `bpftrace`, einen kompatiblen Kerne
 **Portable:** Download and run `THES4INTWIRE-v1.24.14-beta.1-Windows-x64.exe` from the linked prerelease. It is the portable program, not an installer.
 
 Windows 11 x64 is the primary target. Microsoft Edge WebView2 Runtime is required. Some network measurement features may need elevated privileges or may be unavailable depending on the Windows ETW session state. Unsigned builds can trigger Windows security warnings: inspect the source of the download and hash before running. Respect workplace device policies.
+
+## Linux installation
+
+Download **[THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb](../../releases/download/v1.24.14-beta.1/THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb)**. From the download directory:
+
+```bash
+sudo apt install ./THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb
+```
+
+This beta targets **Kali Linux Rolling x64** and requires glibc 2.39 or newer. Ubuntu compatibility has not been verified. This package replaces the private **THES4INTWIRE Kali Lab** package if installed. Stop any manually launched Kali Lab collector before trying the new one. The desktop app does not need elevated privileges; see the measurement permissions section above. Windows Credential Manager and Windows ETW do not apply on Linux; Linux API credentials are session-only.
 
 ### Browser bridge
 The desktop app functions without extensions. For live tab lists and observed transfer data, use the optional, separately distributed browser bridge from the [release assets](../../releases). See [setup instructions](docs/BROWSER-SETUP-DE.md) and [traffic measurement limits](docs/TAB-TRAFFIC-DE.md). Chromium variants need the browser debugger permission and may display a browser debugging warning; Firefox has its own installation path. Extension source files are included because the browser loads them directly, **not** because the desktop code is open source.
