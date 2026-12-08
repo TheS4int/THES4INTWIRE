@@ -1,7 +1,9 @@
 # THES4INTWIRE – Bedienungsanleitung
 
-> **Version 1.24.0 · Windows 11 x64 · Freeware (Closed Source)**  
+> **Version 1.24.14 Beta 1 · Windows 11 x64 · Freeware (Closed Source)**  
 > © 2026 TheS4int · *Every Packet Tells a Story.*
+
+**Öffentliche Beta:** Die Anwendung wird aktiv weiterentwickelt. Bekannte Fehler werden schrittweise behoben. Meldungen mit nachvollziehbaren Schritten sind willkommen.
 
 Diese Anleitung beschreibt die Bedienung des Netzwerk- und Security-Monitors THES4INTWIRE. Sie erklärt die Funktionen, ihre Messgrenzen und typische Probleme. **Ein fehlender Sicherheitsfund bedeutet nicht, dass eine Verbindung sicher ist.**
 
@@ -23,7 +25,7 @@ Diese Anleitung beschreibt die Bedienung des Netzwerk- und Security-Monitors THE
 ## 1. Installation und erster Start
 
 1. Auf der [Releases-Seite](../../releases) die passende **Windows-Release-Datei** herunterladen. **Nicht** die automatisch von GitHub erzeugten Archive „Source code (zip/tar.gz)“ als Windows-Programm verwenden.
-2. Die portable ZIP-Datei entpacken und die darin enthaltene `thes4intwire.exe` starten.
+2. Für v1.24.14 Beta 1 die portable `THES4INTWIRE-v1.24.14-beta.1-Windows-x64.exe` starten. Ein Installationsprogramm ist nicht erforderlich.
 3. Im oberen Bereich bei Bedarf einen **Netzwerkadapter** auswählen. **Alle Adapter** fasst die überwachten Schnittstellen zusammen.
 4. Die Anzeigeeinheit (z. B. Mbit/s oder MB/s) auswählen und den Live-Verlauf prüfen.
 
@@ -74,7 +76,7 @@ Typische Spalten:
 
 ### ETW-Bandbreitenmessung
 
-ETW (*Event Tracing for Windows*) kann Prozess- und Ziel-IP-Verkehr liefern. Die Messung hängt von den durch Windows bereitgestellten Ereignissen ab; nicht jeder Verbindungseintrag erzeugt jederzeit messbare Daten. Die Anzeige **ETW neu starten** startet die Sitzung erneut. Mehrfach gestartete THES4INTWIRE-Instanzen vermeiden.
+ETW (*Event Tracing for Windows*) kann Prozess- und Ziel-IP-Verkehr liefern. Die Messung hängt von den durch Windows bereitgestellten Ereignissen ab; nicht jeder Verbindungseintrag erzeugt jederzeit messbare Daten. Unter **Prozesse & Verbindungen → ETW-Diagnose & Funktionstest** lassen sich Adminrechte, Windows-Sitzung und letztes Ereignis prüfen. Für den Funktionstest einen Download starten. Die App beobachtet acht Sekunden lang, ob Ereignisse, Prozess-Samples und Ziel-IP-Samples ankommen. Bei fehlenden Rechten die App als Administrator neu öffnen. **Eigene ETW-Sitzung neu starten** wirkt nur auf diese Instanz. Null Ereignisse beweisen keinen ETW-Hänger. Mehrfach gestartete Instanzen vermeiden.
 
 ## 5. Browser Intelligence und Tab-Traffic
 
@@ -147,7 +149,7 @@ Das Center **blockiert keine Prozesse oder Netzwerkziele**. Weitere Details: [Lo
 
 Die Online-Reputation ergänzt die lokale Watchlist. Für jeden Dienst ist ein eigener API-Schlüssel erforderlich.
 
-1. Im Bereich **Threat Intelligence** einen VirusTotal- und/oder AbuseIPDB-API-Schlüssel eintragen.
+1. Im Bereich **Threat Intelligence** einen VirusTotal- und/oder AbuseIPDB-API-Schlüssel eintragen. Mit **In Windows speichern** kann jeder Schlüssel optional pro Windows-Konto gespeichert und separat wieder entfernt werden.
 2. Für die ausschließlich lokale Prüfung auf **Lokal analysieren** klicken.
 3. Mit **Online-Reputation prüfen** die gezielte externe Abfrage starten.
 4. Die Tabelle zeigt unter anderem **VirusTotal malicious/suspicious**, **AbuseIPDB Confidence/Reports**, Prüfzeit und eine abgeleitete Priorität.
