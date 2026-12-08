@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.24.14 Beta 1 — Windows x64 (öffentliche Vorabversion)
+- Ausklappbarer ETW-Funktionstest mit Sitzungsstatus, Adminhinweis und Neustart nur der eigenen Sitzung.
+- Überarbeitete Traffic-Übersicht, lokale Alarme und Prozessverlauf.
+- Zoomfähige Cyber-Karte und Erdkugel mit DShield-Länderansicht und optionaler Online-Straßenkarte.
+- Cloudflare Radar, VirusTotal und AbuseIPDB können Schlüssel optional in der Windows-Anmeldeinformationsverwaltung speichern.
+- Aktive Weiterentwicklung und laufende Fehlerbehebung. Der gemeldete ETW-Ereignisausfall unter Windows ist nicht als behoben bestätigt.
+
 ## v1.24.0 — Threat Reputation (release candidate, 2026-11-12)
 - Added on-demand VirusTotal IP reputation results.
 - Added on-demand AbuseIPDB confidence and report data.
