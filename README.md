@@ -22,6 +22,16 @@ THES4INTWIRE is a Windows desktop network and security monitor built with Rust a
 - **Cyber map and globe:** separate Cloudflare Radar and DShield views, with optional online street detail.
 - **Neon / Noir Neon** appearance modes.
 
+## Administratorrechte bei der Messung (Windows und Linux)
+
+| | Windows 11 x64 | Linux x64 (Kali Linux) |
+| --- | --- | --- |
+| **Adapterwerte** | Download, Upload und Paketraten benötigen keine ETW-Freigabe. | Adapterwerte stehen auch ohne Linux-Messdienst zur Verfügung. |
+| **Prozesse, Ziele und Dienste** | Die App nutzt **Event Tracing for Windows (ETW)**. Kann sie die ETW-Sitzung nicht starten, THES4INTWIRE schließen und per **Als Administrator ausführen** neu öffnen. Unter **Prozesse & Verbindungen → ETW-Diagnose & Funktionstest** lassen sich Status und Ereignisempfang prüfen. Ein erhöhter Start garantiert noch nicht, dass die Sitzung Ereignisse liefert. | Die App nutzt einen lokalen **bpftrace/eBPF-Messdienst** statt ETW. THES4INTWIRE **normal und ohne `sudo`** öffnen. Unter **Übersicht → Linux-Messdienst starten** den Administrator-Dialog von Polkit bestätigen. Nur der Dienst erhält erhöhte Rechte und erfasst TCP-/UDP-Metadaten des eigenen Benutzerkontos, keine Paket-Nutzdaten. |
+| **Beenden** | Mit **Messung stoppen** wird die eigene ETW-Sitzung beendet. | **Linux-Messdienst stoppen** beendet den per App gestarteten Dienst. Kein Autostart und kein gespeichertes Admin-Passwort. |
+
+Ein installierter Linux-Messdienst benötigt `bpftrace`, einen kompatiblen Kernel mit BTF und für den grafischen Dialog einen Polkit-Agenten in der Desktop-Sitzung. Fehlt der Dialog, kann bei installiertem Linux-Paket der Dienst im Terminal mit `sudo /usr/libexec/thes4intwire-kali-traffic` gestartet werden; danach die Messung in der normal gestarteten App aktivieren. Den manuell gestarteten Dienst beendet `Strg+C` im Terminal. Auf Arbeitsgeräten immer die eigenen IT-Richtlinien beachten.
+
 ## Windows installation
 **Portable:** Download and run `THES4INTWIRE-v1.24.14-beta.1-Windows-x64.exe` from the linked prerelease. It is the portable program, not an installer.
 
