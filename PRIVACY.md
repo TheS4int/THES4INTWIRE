@@ -1,11 +1,13 @@
-# Privacy information (v1.24)
+# Datenschutzhinweise (v1.24.14 Beta 1)
 
-THES4INTWIRE's principal monitoring runs on the user's device. Local IOC matching does not transmit the observed address list to cloud reputation services.
+Die grundlegende Messung läuft auf deinem Gerät. Beim lokalen Abgleich mit Indikatorlisten werden beobachtete Adressen nicht an Online-Reputationsdienste übertragen.
 
-Optional features and disclosures:
-- PTR lookups contact configured DNS resolvers; RDAP lookups contact public registration data services.
-- VirusTotal and AbuseIPDB requests are opt-in per analysis and disclose the selected public IP address and the corresponding provider API key to that service. See the services' policies before querying.
-- Browser Bridge sends tab metadata and observed traffic measurements to a pairing-protected local listener at 127.0.0.1:38471. The bridge's permissions vary by browser, and Chromium's debugger interface can display a browser warning.
-- API keys are handled in the active app session and are not intentionally written to disk by this feature. Review applicable runtime and OS diagnostics settings.
+## Optionale Funktionen
 
-This notice describes application behavior, not third-party provider data retention or an audited privacy guarantee.
+- **Namens- und Netzabfragen:** PTR fragt die eingerichteten DNS-Resolver ab. RDAP fragt öffentliche Registrierungsdienste ab.
+- **IP-Reputation:** Bei einer manuell ausgelösten Abfrage erhalten VirusTotal oder AbuseIPDB die ausgewählte öffentliche IP und den eigenen API-Schlüssel für diesen Dienst. Für Verarbeitung und Aufbewahrung beim Anbieter gelten dessen Hinweise.
+- **Browser-Brücke:** Die Erweiterung überträgt Tab-Metadaten und beobachtete Messwerte an den kopplungsgeschützten lokalen Dienst unter `127.0.0.1:38471`. Berechtigungen unterscheiden sich je nach Browser; in Chromium-Browsern kann beim Debugger-Zugriff ein Browser-Hinweis erscheinen.
+- **Kartenquellen:** Cloudflare Radar und DShield sind getrennte Online-Datenquellen. Die optionale Straßenebene lädt Kartendaten erst nach Freigabe.
+- **API-Schlüssel:** Radar-, VirusTotal- und AbuseIPDB-Schlüssel bleiben ohne gewählte Speicherung auf die Sitzung beschränkt. Unter Windows können sie optional pro Benutzer in der Windows-Anmeldeinformationsverwaltung gespeichert werden. Diese Ausgabe bietet unter Linux keine dauerhafte Schlüsselspeicherung. Beachte die Diagnoseeinstellungen der Laufzeitumgebung und des Betriebssystems.
+
+Diese Hinweise beschreiben das Verhalten der Anwendung. Sie sind keine Aussage zur Speicherdauer bei Drittanbietern und keine auditierte Datenschutzgarantie.
