@@ -1,9 +1,12 @@
-# Support and bug reports
+# Hilfe und Fehlerberichte
 
-Open a GitHub issue with the application version, Windows version, the affected feature, steps to reproduce, and whether the problem occurs after a fresh application start.
+Eröffne unter [Issues](../../issues) einen Fehlerbericht. Nenne die App-Version, das Betriebssystem samt Version, die betroffene Ansicht und die Schritte zum Nachstellen. Schreib dazu, ob der Fehler direkt nach einem Neustart der App auftritt.
 
-For ETW issues report the displayed event/sample counters and whether other monitoring tools are running, but do not include private addresses or sensitive logs.
+| Problem | Hilfreiche Angaben |
+| --- | --- |
+| **ETW unter Windows** | Status aus **ETW-Diagnose & Funktionstest**, angezeigte Ereigniszähler, Start mit oder ohne Administratorrechte und andere laufende Messwerkzeuge. |
+| **Messdienst unter Kali Linux** | Kali- und Kernel-Version, ob der Polkit-Dialog erscheint und ob sich der Messdienst starten lässt. |
+| **Browser-Brücke** | Browsername und -version sowie angezeigter Kopplungsstatus. |
+| **Online-IP-Abfrage** | Name des Dienstes und gegebenenfalls HTTP-Status. |
 
-For browser issues report browser name/version and whether the extension is paired; do not include tab URLs or credentials.
-
-For API reputation issues report HTTP status and provider name, never the API key.
+Veröffentliche keine Zugangsdaten, API-Schlüssel, privaten IP-Adressen, Browser-URLs oder sensiblen Protokolle. Für vertrauliche Schwachstellenmeldungen siehe [Sicherheitshinweise](SECURITY.md).
