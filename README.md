@@ -1,26 +1,34 @@
-<p align="center"><img src="assets/thes4intwire-banner.png" alt="THES4INTWIRE – Network Monitoring" width="100%"></p>
+<p align="center"><img src="assets/thes4intwire-banner.png" alt="THES4INTWIRE – Netzwerküberwachung" width="100%"></p>
 
 # THES4INTWIRE
-**Network Traffic · Browser Intelligence · Threat Intelligence for Windows and Linux**  
-*Every Packet Tells a Story.* — by **TheS4int**
 
-![Version](https://img.shields.io/badge/version-1.24.14--beta.1-555555) ![Beta](https://img.shields.io/badge/status-public%20beta-orange) ![Windows](https://img.shields.io/badge/Windows-11-555555) ![Linux](https://img.shields.io/badge/Linux-Kali%20Rolling-555555) ![Freeware](https://img.shields.io/badge/license-proprietary%20freeware-333333) ![Source](https://img.shields.io/badge/source-closed%20source-black)
+**Netzwerkverkehr, Browser-Aktivität und Sicherheitsanalyse für Windows und Linux** · von **TheS4int**
 
-THES4INTWIRE is a desktop network and security monitor built with Rust and Tauri 2. **Freeware, not open source:** this public repository contains documentation, artwork and a distributable browser extension package; the desktop application's source code stays private.
+![Version](https://img.shields.io/badge/version-1.24.14--beta.1-555555) ![Öffentliche Beta](https://img.shields.io/badge/Status-%C3%B6ffentliche%20Beta-orange) ![Windows](https://img.shields.io/badge/Windows-11-555555) ![Linux](https://img.shields.io/badge/Linux-Kali%20Rolling-555555) ![Kostenlos](https://img.shields.io/badge/Nutzung-kostenlos-333333)
 
-**[Download v1.24.14 Beta 1 (Windows & Linux)](../../releases/tag/v1.24.14-beta.1)** · **[Bedienungsanleitung (Deutsch)](BEDIENUNGSANLEITUNG.md)** · [Changelog](CHANGELOG.md) · [Browser setup](docs/BROWSER-SETUP-DE.md) · [Security](SECURITY.md)
+THES4INTWIRE zeigt, welche Apps und Ziele zu deinem Netzwerkverkehr beitragen. Die Desktop-Anwendung basiert auf Rust und Tauri 2. Sie ist kostenlos, ihr Quellcode bleibt privat. Dieses Repository enthält die Dokumentation, Projektgrafiken und die separat verfügbare Browser-Erweiterung.
 
-**Public beta:** THES4INTWIRE is actively developed. Known issues are being fixed as development continues; reports with reproducible steps are welcome.
+**[Download v1.24.14 Beta 1 (Windows und Linux)](../../releases/tag/v1.24.14-beta.1)** · **[Bedienungsanleitung](BEDIENUNGSANLEITUNG.md)** · [Änderungsprotokoll](CHANGELOG.md) · [Browser-Brücke einrichten](docs/BROWSER-SETUP-DE.md) · [Sicherheit](SECURITY.md)
 
-## Features (v1.24.14 Beta 1)
-- **Live networking:** download/upload speed, adapter selection, RX/TX packets, historical charts, mini-window, system tray.
-- **Processes & connections:** local processes, PIDs, TCP/UDP endpoints, process/connection traffic via ETW on Windows or the optional bpftrace collector on Linux (subject to permissions and event availability).
-- **Network intelligence:** optional PTR reverse DNS, RDAP network registration, process executable metadata.
-- **Browser Intelligence:** optional local browser bridge for Chrome, Edge, Brave, Opera and Firefox; open tabs, titles, URL origins and observable tab transfer counters. Tor tabs are not collected.
-- **Threat Intelligence:** local IOC/IP/CIDR matching; manual online IP reputation via VirusTotal and AbuseIPDB (API keys required), report counts, confidence data and heuristic prioritization.
-- **ETW diagnostics:** an expandable Windows session check, an eight-second event test and a restart limited to this instance's own session.
-- **Cyber map and globe:** separate Cloudflare Radar and DShield views, with optional online street detail.
-- **Neon / Noir Neon** appearance modes.
+**Öffentliche Beta:** Die Anwendung wird aktiv weiterentwickelt. Fehlerberichte mit nachvollziehbaren Schritten helfen dabei, Probleme einzugrenzen und zu beheben.
+
+## Was du mit THES4INTWIRE machen kannst
+
+| Bereich | Was du siehst und wofür es nützlich ist |
+| --- | --- |
+| **Live-Übersicht** | Wähle den Netzwerkadapter und beobachte Download, Upload, Paketraten und Verlauf. Minifenster und Taskleistenbereich halten die wichtigsten Werte sichtbar. |
+| **Prozesse, Ziele und Dienste** | Sieh nach, welcher Prozess eine Verbindung nutzt und welche IP-Adresse sowie welcher TCP- oder UDP-Port dahinterstehen. Die Zuordnung benötigt ETW unter Windows oder den optionalen Linux-Messdienst. Adapterwerte und Prozesswerte können voneinander abweichen. |
+| **Verbindungsdetails** | Ergänze eine IP-Adresse optional per PTR um einen Hostnamen und per RDAP um Informationen zur Netzregistrierung. Prüfe bei Bedarf Metadaten der Prozessdatei. |
+| **Browser-Brücke** | Die optionale Erweiterung für Chrome, Edge, Brave, Opera oder Firefox ordnet beobachtete Übertragungen einzelnen Tabs zu. Die Werte erfassen nicht alle TCP- oder TLS-Bytes. Tor-Tabs werden nicht erfasst. |
+| **Sicherheitsanalyse** | Gleiche IPs und Netzbereiche lokal mit Indikatorlisten ab. Öffentliche IPs kannst du manuell über VirusTotal oder AbuseIPDB prüfen. Bewertung und Fundzahlen sind Hinweise, keine Beweise für einen Angriff oder Unbedenklichkeit. |
+| **Cyberkarte und Erdkugel** | Betrachte Cloudflare-Radar-Statistiken und DShield-Meldungen in getrennten Ebenen. Die einblendbaren Online-Straßen dienen der Orientierung. Ein markiertes Land ist kein Nachweis eines laufenden Angriffs; Straßen sind keine präzisen Angriffspunkte. |
+| **ETW-Diagnose unter Windows** | Prüfe Sitzungsstatus und Ereignisempfang, starte einen achtsekündigen Funktionstest oder starte nur die eigene ETW-Sitzung dieser Programminstanz neu. |
+
+## Schnellstart
+
+1. Starte die passende Ausgabe und wähle in der Übersicht deinen Netzwerkadapter. Download und Upload lassen sich auch ohne erweiterte Prozessmessung beobachten.
+2. Wenn du wissen willst, welche Prozesse, Ziele und Dienste den Verkehr verursachen, aktiviere die zur Plattform passende Messung. Die Rechte unterscheiden sich wie unten beschrieben.
+3. Richte die Browser-Brücke oder Online-IP-Abfragen nur ein, wenn du diese Funktionen benötigst.
 
 ## Administratorrechte bei der Messung (Windows und Linux)
 
@@ -32,35 +40,34 @@ THES4INTWIRE is a desktop network and security monitor built with Rust and Tauri
 
 Ein installierter Linux-Messdienst benötigt `bpftrace`, einen kompatiblen Kernel mit BTF und für den grafischen Dialog einen Polkit-Agenten in der Desktop-Sitzung. Fehlt der Dialog, kann bei installiertem Linux-Paket der Dienst im Terminal mit `sudo /usr/libexec/thes4intwire-kali-traffic` gestartet werden; danach die Messung in der normal gestarteten App aktivieren. Den manuell gestarteten Dienst beendet `Strg+C` im Terminal. Auf Arbeitsgeräten immer die eigenen IT-Richtlinien beachten.
 
-## Windows installation
-**Portable:** Download and run `THES4INTWIRE-v1.24.14-beta.1-Windows-x64.exe` from the linked prerelease. It is the portable program, not an installer.
+## Installation unter Windows
 
-Windows 11 x64 is the primary target. Microsoft Edge WebView2 Runtime is required. Some network measurement features may need elevated privileges or may be unavailable depending on the Windows ETW session state. Unsigned builds can trigger Windows security warnings: inspect the source of the download and hash before running. Respect workplace device policies.
+Lade im [Beta-Release](../../releases/tag/v1.24.14-beta.1) die Datei `THES4INTWIRE-v1.24.14-beta.1-Windows-x64.exe` herunter und starte sie direkt. Ein Installer ist nicht nötig.
 
-## Linux installation
+Hauptziel ist Windows 11 x64. Die Microsoft Edge WebView2 Runtime wird benötigt. Die EXE ist nicht digital signiert; Windows kann deshalb eine Warnung anzeigen. Prüfe den Download-Ursprung und die SHA-256-Prüfsumme in den Versionshinweisen. Beachte auf Arbeitsgeräten die geltenden IT-Richtlinien.
 
-Download **[THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb](../../releases/download/v1.24.14-beta.1/THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb)**. From the download directory:
+## Installation unter Linux
+
+Lade [THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb](../../releases/download/v1.24.14-beta.1/THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb) herunter. Führe im Download-Ordner aus:
 
 ```bash
 sudo apt install ./THES4INTWIRE-v1.24.14-beta.1-Linux-x64.deb
 ```
 
-This beta targets **Kali Linux Rolling x64** and requires glibc 2.39 or newer. Ubuntu compatibility has not been verified. This package replaces the private **THES4INTWIRE Kali Lab** package if installed. Stop any manually launched Kali Lab collector before trying the new one. The desktop app does not need elevated privileges; see the measurement permissions section above. Windows Credential Manager and Windows ETW do not apply on Linux; Linux API credentials are session-only.
+Die Beta richtet sich an **Kali Linux Rolling x64** und benötigt glibc ab 2.39. Ubuntu wurde nicht geprüft. Das Paket ersetzt gegebenenfalls das private Kali-Lab-Paket. Beende einen zuvor manuell gestarteten Kali-Lab-Messdienst, bevor du den neuen Dienst ausprobierst. Die Desktop-App startest du ohne `sudo`. ETW und die Windows-Anmeldeinformationsverwaltung stehen unter Linux nicht zur Verfügung; API-Schlüssel gelten dort nur für die Sitzung.
 
-### Browser bridge
-The desktop app functions without extensions. For live tab lists and observed transfer data, use the optional, separately distributed browser bridge from the [release assets](../../releases). See [setup instructions](docs/BROWSER-SETUP-DE.md) and [traffic measurement limits](docs/TAB-TRAFFIC-DE.md). Chromium variants need the browser debugger permission and may display a browser debugging warning; Firefox has its own installation path. Extension source files are included because the browser loads them directly, **not** because the desktop code is open source.
+## Datenschutz und Grenzen
 
-## Privacy and security
-- Local adapter/process monitoring and local IOC matching do not require a cloud account.
-- Browser tab titles, normalized addresses and counters are transmitted to a service bound to `127.0.0.1`; browser pairing is required. The bridge requires browser-level permissions. Do not install it on untrusted/shared machines without reviewing permissions.
-- **On-demand external lookups:** RDAP/PTR may query external network services or DNS; VirusTotal/AbuseIPDB receive queried public IPs **only** when you initiate those checks. Radar, VirusTotal and AbuseIPDB credentials can optionally be saved per Windows user in Windows Credential Manager.
-- Suspicious ratings are **signals**, not proof of maliciousness. No match is **not proof of safety**. The 0–100 indicator is a heuristic, not a malware probability.
-- Browser transfer statistics are **observed browser-side bytes**, not full TCP/TLS on-wire usage and cannot always be reconciled with ETW process traffic.
+- **Lokal:** Adapter- und Prozessmessung sowie der Abgleich mit lokalen Indikatorlisten benötigen kein Cloud-Konto. Die optionale Browser-Brücke überträgt Tabtitel, normalisierte Adressen und Zähler nur an den gekoppelten lokalen Dienst auf `127.0.0.1`. Chromium-Browser können wegen der Debugger-Berechtigung einen Hinweis anzeigen. Firefox hat einen eigenen Installationsweg.
+- **Online bei Nutzung:** PTR und RDAP können externe Netz- oder DNS-Dienste anfragen. VirusTotal und AbuseIPDB erhalten die ausgewählte öffentliche IP bei einer bewusst ausgelösten Abfrage. API-Schlüssel für Radar, VirusTotal und AbuseIPDB lassen sich unter Windows optional in der Windows-Anmeldeinformationsverwaltung getrennt speichern.
+- **Einordnung:** Ein fehlender Treffer ist keine Entwarnung. Der Wert von 0 bis 100 dient der groben Priorisierung und gibt keine Wahrscheinlichkeit für Schadsoftware an. Tab-Zähler lassen sich nicht immer mit den ETW-Prozesswerten abgleichen.
 
-More: [reputation setup](docs/REPUTATION-SETUP-DE.md) · [IOC analysis](docs/THREAT-INTELLIGENCE-DE.md).
+Mehr dazu: [Browser-Brücke einrichten](docs/BROWSER-SETUP-DE.md) · [Grenzen der Tab-Messung](docs/TAB-TRAFFIC-DE.md) · [IP-Reputation einrichten](docs/REPUTATION-SETUP-DE.md) · [Sicherheitsanalyse](docs/THREAT-INTELLIGENCE-DE.md).
 
-## Support
-Use [Issues](../../issues) to report problems. Do **not** share API keys, private IP inventories, browser URLs, system usernames or other sensitive data. See [SECURITY.md](SECURITY.md) for private security reports.
+## Fehler melden
 
-## Licensing
-© 2026 TheS4int. THES4INTWIRE desktop is proprietary freeware; see [LICENSE.txt](LICENSE.txt) for proposed use terms. No desktop source-code license is granted. Third-party dependencies and browser platform components retain their respective licensing obligations. The author should review license terms and third-party notices before publishing.
+Nutze [Issues](../../issues) für Fehlerberichte. Gib die Version und die Schritte zum Nachstellen an. Veröffentliche keine API-Schlüssel, privaten IP-Listen, Browser-Adressen oder Benutzernamen. Für vertrauliche Meldungen siehe [Sicherheitshinweise](SECURITY.md).
+
+## Lizenz
+
+© 2026 TheS4int. Die Desktop-Anwendung ist proprietäre Freeware; siehe [Nutzungsbedingungen](LICENSE.txt). Die Dateien der Browser-Erweiterung liegen vor, weil der Browser sie direkt lädt. Daraus folgt keine Freigabe des Desktop-Quellcodes. Lizenzpflichten für Drittanbieter-Komponenten bleiben bestehen.
