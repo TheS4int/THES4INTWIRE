@@ -1,9 +1,11 @@
-# Security Policy
+# Sicherheitsrichtlinie
 
-## Supported versions
-Security fixes are planned for the latest available release only (currently v1.24.0 release candidate).
+## Unterstützte Versionen
 
-## Reporting vulnerabilities
-Do not publish exploit details, private network information or API keys in a public issue. If this repository enables **GitHub private vulnerability reporting**, use **Security → Report a vulnerability**. Otherwise request a private contact channel via an issue that contains **no sensitive details**.
+Sicherheitskorrekturen sind für die jeweils neueste verfügbare Ausgabe vorgesehen. Den aktuellen Stand findest du unter [Veröffentlichungen](../../releases).
 
-THES4INTWIRE observes network/process metadata. It is not an antivirus, EDR product or definitive malware detector. It does not provide warranty or guaranteed detection.
+## Schwachstellen vertraulich melden
+
+Veröffentliche keine Exploit-Details, internen Netzwerkinformationen oder API-Schlüssel in einem öffentlichen Fehlerbericht. Wenn in diesem Repository private Schwachstellenmeldungen aktiviert sind, nutze **Security → Report a vulnerability**. Andernfalls bitte in einem Issue ohne sensible Details um einen vertraulichen Kontaktweg.
+
+THES4INTWIRE beobachtet Netzwerk- und Prozessmetadaten. Die Anwendung ersetzt keinen Virenschutz und kein EDR und garantiert keine Erkennung.
