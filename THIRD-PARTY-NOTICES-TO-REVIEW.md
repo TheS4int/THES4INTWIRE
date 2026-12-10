@@ -1,7 +1,7 @@
-# Third-party notices — REVIEW REQUIRED BEFORE PUBLISHING
+# Hinweise zu Drittanbieter-Komponenten · vor Veröffentlichung prüfen
 
-THES4INTWIRE uses Rust, Tauri 2, JavaScript dependencies and browser platform APIs. Dependencies retain their own licenses even though the THES4INTWIRE desktop application is proprietary.
+THES4INTWIRE nutzt Rust, Tauri 2, JavaScript-Abhängigkeiten und Browser-Schnittstellen. Die Drittanbieter-Komponenten behalten ihre jeweiligen Lizenzen. Die Desktop-Anwendung selbst ist proprietär.
 
-**Publisher action:** Generate and review an SBOM/license inventory from the **private** Rust/Node workspace; provide legally required notices with distributions. This repository contains **no verified complete third-party notice inventory**. Check any distributed icon/banner licenses and rights as well.
+**Für die Veröffentlichung:** Erstelle und prüfe eine Komponenten- und Lizenzliste (SBOM) aus dem privaten Rust-/Node-Projekt und liefere erforderliche Lizenzhinweise mit der Distribution. Dieses Repository enthält derzeit kein verifiziertes vollständiges Verzeichnis. Prüfe auch die Rechte an mitgelieferten Symbolen und Bannern.
 
-Suggested private-project audits: `cargo license` / `cargo about`, and `npm ls --all` with license inspection. Do not treat automated output as a complete legal review.
+Für die interne Bestandsaufnahme eignen sich beispielsweise `cargo license`, `cargo about` und `npm ls --all` mit anschließender Lizenzprüfung. Automatisierte Ausgaben ersetzen keine vollständige Prüfung.
