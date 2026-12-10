@@ -1,35 +1,41 @@
-# Changelog
+# Änderungsprotokoll
 
-## v1.24.14 Beta 1 — Windows x64 (öffentliche Vorabversion)
-- Ausklappbarer ETW-Funktionstest mit Sitzungsstatus, Adminhinweis und Neustart nur der eigenen Sitzung.
-- Überarbeitete Traffic-Übersicht, lokale Alarme und Prozessverlauf.
-- Zoomfähige Cyber-Karte und Erdkugel mit DShield-Länderansicht und optionaler Online-Straßenkarte.
-- Cloudflare Radar, VirusTotal und AbuseIPDB können Schlüssel optional in der Windows-Anmeldeinformationsverwaltung speichern.
-- Aktive Weiterentwicklung und laufende Fehlerbehebung. Der gemeldete ETW-Ereignisausfall unter Windows ist nicht als behoben bestätigt.
+## v1.24.14 Beta 1 · Windows und Kali Linux x64 (öffentliche Vorabversion)
 
-## v1.24.0 — Threat Reputation (release candidate, 2026-11-12)
-- Added on-demand VirusTotal IP reputation results.
-- Added on-demand AbuseIPDB confidence and report data.
-- Added a clearly labeled, heuristic 0–100 indicator, distinct from confirmed security findings.
-- Preserved local IOC watchlist and process/IP matching.
-- Includes prior Browser Intelligence, per-tab observed transfer indicators and both Neon themes.
+- **Windows:** Ausklappbarer ETW-Funktionstest mit Sitzungsstatus, Hinweis zu Administratorrechten und Neustart nur der eigenen Sitzung. Der gemeldete Ausfall von ETW-Ereignissen ist nicht als behoben bestätigt.
+- **Kali Linux:** Erste öffentliche x64-Ausgabe als `.deb`. Der optionale lokale bpftrace/eBPF-Messdienst erfasst TCP-/UDP-Metadaten des eigenen Kontos. Nur der Dienst benötigt erhöhte Rechte.
+- **Übersicht:** Überarbeitete Verkehrsanzeige, lokale Warnungen und Prozessverlauf.
+- **Karte:** Zoombare Cyberkarte und Erdkugel mit DShield-Länderansicht sowie optionalen Online-Straßen.
+- **API-Schlüssel:** Unter Windows lassen sich Schlüssel für Cloudflare Radar, VirusTotal und AbuseIPDB optional in der Windows-Anmeldeinformationsverwaltung ablegen. Unter Linux gelten sie in dieser Ausgabe nur für die Sitzung.
 
-## v1.23.0 — Browser Tab Traffic
-- Added observed per-tab receive/send metrics, browser-specific availability limits.
+## v1.24.0 · IP-Reputation (Freigabekandidat, 12.11.2026)
 
-## v1.22.0 — Local IOC Intelligence
-- Added local IP/CIDR watchlist matching and process association.
+- Manuelle IP-Reputationsabfragen bei VirusTotal und AbuseIPDB mit den verfügbaren Meldedaten.
+- Ein ausdrücklich als Heuristik gekennzeichneter Wert von 0 bis 100. Er ist von bestätigten Sicherheitsbefunden zu unterscheiden.
+- Lokaler Abgleich von IPs und Prozessen mit Beobachtungslisten bleibt erhalten. Die Browser-Brücke, beobachtete Tab-Zähler und beide Neon-Designs sind weiterhin enthalten.
 
-## v1.21.0 — Browser Intelligence
-- Added local browser extension bridge for Chromium browsers and Firefox.
+## v1.23.0 · Übertragungen pro Browser-Tab
 
-## v1.20.0 — Process Identification
-- Added application metadata lookup.
+- Beobachtete Sende- und Empfangswerte je Tab ergänzt. Die verfügbaren Messwerte unterscheiden sich je nach Browser.
 
-## v1.19.0 — Network Intelligence
-- Added RDAP network-owner lookups and ETW session management improvements.
+## v1.22.0 · Lokaler Indikatorabgleich
 
-## Earlier versions
-- PTR DNS, ETW per-process/per-destination traffic, endpoint list, dual skins and live adapter monitoring.
+- Lokaler Abgleich von IPs und CIDR-Bereichen mit einer Beobachtungsliste und Zuordnung zu Prozessen.
 
-> Detailed internal development history is maintained in the private project. The above is a user-facing summary, not a claim of comprehensive security validation.
+## v1.21.0 · Browser-Brücke
+
+- Lokale Browser-Erweiterung für Chromium-Browser und Firefox angebunden.
+
+## v1.20.0 · Prozesserkennung
+
+- Abfrage von Anwendungsmetadaten ergänzt.
+
+## v1.19.0 · Verbindungsdetails
+
+- RDAP-Abfragen zum registrierten Netzinhaber ergänzt und die Verwaltung der ETW-Sitzung verbessert.
+
+## Frühere Versionen
+
+- PTR-Auflösung, ETW-Verkehr pro Prozess und Ziel, Verbindungsliste, zwei Designs und Live-Adapterwerte.
+
+Das ist die Übersicht für Anwender, kein Nachweis einer vollständigen Sicherheitsprüfung.
